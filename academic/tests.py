@@ -461,8 +461,8 @@ class CvLayoutTests(TestCase):
 
 
 class CvFileLinkTests(TestCase):
-    """Uploaded papers and posters are linked by the site's short slug address,
-    not the S3 URL the file happens to sit at."""
+    """Uploaded papers, posters and slides are linked by the site's short slug
+    address, not the S3 URL the file happens to sit at."""
 
     def setUp(self):
         self.profile = Profile.objects.create(name="Hans Riess", website="https://hansriess.com/")
@@ -510,6 +510,46 @@ class CvFileLinkTests(TestCase):
         entry = cv_builder.format_talk(talk, self.profile)
         self.assertIn(r'\href{https://hansriess.com/talk/a-poster/poster/}', entry)
         self.assertNotIn(talk.poster.url, entry)
+
+    def _talk(self, **fields):
+        defaults = dict(title="A talk", venue="V", talk_type='seminar',
+                        date=datetime.date(2025, 1, 1), slug="a-talk")
+        defaults.update(fields)
+        return Talk.objects.create(**defaults)
+
+    def test_slides_link_to_their_slug_address(self):
+        talk = self._talk(slides='talks/slides/a-talk.pdf')
+        entry = cv_builder.format_talk(talk, self.profile)
+        self.assertIn(r'\href{https://hansriess.com/talk/a-talk/slides/}', entry)
+        self.assertNotIn(talk.slides.url, entry)
+
+    def test_slides_address_redirects_to_the_file(self):
+        talk = self._talk(slides='talks/slides/a-talk.pdf')
+        response = self.client.get(reverse('slide_redirect', args=["a-talk"]))
+        self.assertRedirects(response, talk.slides.url, fetch_redirect_response=False)
+
+    def test_slides_without_slug_fall_back_to_the_file_url(self):
+        talk = self._talk(slug=None, slides='talks/slides/a-talk.pdf')
+        entry = cv_builder.format_talk(talk, self.profile)
+        self.assertIn(r'\href{%s}' % talk.slides.url, entry)
+
+    def test_slides_take_the_place_of_the_event_page(self):
+        talk = self._talk(slides='talks/slides/a-talk.pdf', event_url="https://event.example.org/")
+        entry = cv_builder.format_talk(talk, self.profile)
+        self.assertIn("/talk/a-talk/slides/", entry)
+        self.assertNotIn("event.example.org", entry)
+
+    def test_poster_takes_the_place_of_slides(self):
+        talk = self._talk(talk_type='poster', slides='talks/slides/a-talk.pdf',
+                          poster='talks/posters/a-talk.pdf')
+        entry = cv_builder.format_talk(talk, self.profile)
+        self.assertIn("/talk/a-talk/poster/", entry)
+        self.assertNotIn("/slides/", entry)
+
+    def test_talk_without_uploads_links_its_event_page(self):
+        talk = self._talk(event_url="https://event.example.org/")
+        entry = cv_builder.format_talk(talk, self.profile)
+        self.assertIn(r'\href{https://event.example.org/}', entry)
 
 
 class SiteDataTests(TestCase):

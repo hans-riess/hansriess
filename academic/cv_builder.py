@@ -302,11 +302,16 @@ def format_talk(talk, profile):
 
     if talk.note:
         parts.append(" [%s]" % clean(' '.join(talk.note.split())))
+    # One link per entry: an uploaded poster, else uploaded slides, else the
+    # event's page. Uploads go by the site's short address, as papers do.
     if talk.poster:
-        poster_url = site_link(profile, 'poster_redirect', talk.slug) or talk.poster.url
-        parts.append(" [Online]. Available: %s." % link(poster_url))
-    elif talk.event_url:
-        parts.append(" [Online]. Available: %s." % link(talk.event_url))
+        url = site_link(profile, 'poster_redirect', talk.slug) or talk.poster.url
+    elif talk.slides:
+        url = site_link(profile, 'slide_redirect', talk.slug) or talk.slides.url
+    else:
+        url = talk.event_url
+    if url:
+        parts.append(" [Online]. Available: %s." % link(url))
 
     parts.append(credit_sentence(talk.credit_roles))
     return "".join(parts)
