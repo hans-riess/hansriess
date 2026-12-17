@@ -515,6 +515,42 @@ class CvFileLinkTests(TestCase):
         self.assertNotIn(talk.poster.url, entry)
 
 
+class PaperSlidesTests(TestCase):
+    """A paper can carry its own slides, with no talk entry. They are served at
+    /paper/<slug>/slides/ but are not yet shown on the CV or the home page."""
+
+    def setUp(self):
+        self.profile = Profile.objects.create(name="Hans Riess", website="https://hansriess.com/")
+
+    def _paper(self, **fields):
+        defaults = dict(title="A paper", authors="H. Riess", year=2025,
+                        medium='conference_proceedings', journal="CDC",
+                        slug="a-paper", slides='references/slides/a-paper.pdf')
+        defaults.update(fields)
+        return Reference.objects.create(**defaults)
+
+    def test_slides_address_redirects_to_the_file(self):
+        ref = self._paper()
+        response = self.client.get(reverse('paper_slides_redirect', args=["a-paper"]))
+        self.assertRedirects(response, ref.slides.url, fetch_redirect_response=False)
+
+    def test_paper_without_slides_is_not_found(self):
+        self._paper(slides='')
+        response = self.client.get(reverse('paper_slides_redirect', args=["a-paper"]))
+        self.assertEqual(response.status_code, 404)
+
+    def test_slides_do_not_change_the_paper_address(self):
+        ref = self._paper(pdf_file='references/papers/a-paper.pdf')
+        response = self.client.get(reverse('paper_redirect', args=["a-paper"]))
+        self.assertRedirects(response, ref.pdf_file.url, fetch_redirect_response=False)
+
+    def test_slides_are_not_cited_on_the_cv(self):
+        ref = self._paper()
+        entry = cv_builder.format_reference(ref, self.profile)
+        self.assertNotIn("/slides/", entry)
+        self.assertNotIn(ref.slides.url, entry)
+
+
 class SiteDataTests(TestCase):
     """/sitedata/data.json mirrors the public CV and leaks nothing it hides."""
 

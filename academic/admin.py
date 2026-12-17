@@ -34,7 +34,7 @@ class ReferenceAdmin(admin.ModelAdmin):
                        'abstract', 'keywords']
         }),
         ('Materials', {
-            'fields': ['url', 'code', 'doi', 'arxiv_id', 'pdf_file', 'reference_image',
+            'fields': ['url', 'code', 'doi', 'arxiv_id', 'pdf_file', 'slides', 'reference_image',
                        'cv_ref_slug']
         })
     ]

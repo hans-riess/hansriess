@@ -251,6 +251,13 @@ def paper_redirect(request, paper_slug):
         
     raise Http404("PDF not found for this reference.")
 
+def paper_slides_redirect(request, paper_slug):
+    reference = get_object_or_404(Reference, slug=paper_slug)
+
+    if reference.slides:
+        return redirect(reference.slides.url)
+    raise Http404("Slides not found for this paper.")
+
 def slide_redirect(request, talk_slug):
     talk = get_object_or_404(Talk, slug=talk_slug)
     
