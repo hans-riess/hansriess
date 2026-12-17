@@ -249,6 +249,11 @@ class Reference(models.Model):
     doi = models.CharField(max_length=100, blank=True)
     url = models.URLField(blank=True)
     pdf_file = models.FileField(upload_to='references/papers/', blank=True)
+    slides = models.FileField(
+        upload_to='references/slides/', blank=True,
+        help_text="Slides presenting this paper, served at /paper/<slug>/slides/. "
+                  "Not shown on the CV or the home page.",
+    )
     slug = models.SlugField(max_length=300, unique=True, blank=True, null=True, help_text="Short URL slug for sharing")
     reference_image = models.ImageField(upload_to='references/images/', blank=True, null=True, help_text="Optional image for the publication (e.g., graph, diagram)")
     abstract = models.TextField(blank=True)

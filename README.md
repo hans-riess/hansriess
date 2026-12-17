@@ -67,6 +67,10 @@ profile's Website set and a Slug on the entry (the admin fills it in from the
 title); without either, the S3 URL is printed instead. A URL or DOI on the
 paper still takes precedence over the upload.
 
+Slides for a paper are uploaded on the paper itself (Materials → Slides), with
+no talk entry needed, and are served at `<website>/paper/<slug>/slides/`. They
+are not yet linked from the CV or the home page.
+
 To check a change to the layout without touching the real database, load the
 sample data — representative rows for every section, **not** a copy of the live
 content — into a scratch database and build from that:
