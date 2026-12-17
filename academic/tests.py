@@ -1,17 +1,20 @@
 import datetime
 import json
 import os
+import re
 import shutil
 import tempfile
 from io import StringIO
 from unittest import mock
+from urllib.parse import urljoin
 
 from django.contrib import admin
 from django.contrib.auth.models import User
 from django.contrib.staticfiles import finders
 from django.core.files.base import ContentFile
 from django.core.management import CommandError, call_command
-from django.test import RequestFactory, TestCase, override_settings
+from django.conf import settings
+from django.test import RequestFactory, SimpleTestCase, TestCase, override_settings
 from django.urls import reverse
 
 from academic import cv_builder, views
@@ -967,6 +970,57 @@ class SheafDemoTests(LandingPageTestCase):
         Demo.objects.filter(slug='coordination-sheaf').update(is_active=False)
         response = self.client.get(reverse('index'))
         self.assertNotContains(response, 'id="sheaf-demo-open"')
+
+
+class PosterPageTests(SimpleTestCase):
+    """The interactive poster at /poster/ is a folder of plain files under public/,
+    served by WhiteNoise rather than by a view, so nothing here touches the database.
+    """
+
+    def get(self, path):
+        response = self.client.get(path)
+        self.addCleanup(response.close)
+        return response
+
+    def body(self, response):
+        return b''.join(response.streaming_content).decode('utf-8')
+
+    def test_poster_is_served_at_slash_poster(self):
+        response = self.get('/poster/')
+        self.assertEqual(response.status_code, 200)
+        self.assertIn('text/html', response['Content-Type'])
+        self.assertIn('<div id="stage">', self.body(response))
+
+    def test_address_without_the_slash_redirects(self):
+        response = self.get('/poster')
+        self.assertEqual(response.status_code, 302)
+        # WhiteNoise answers with a relative address
+        self.assertEqual(urljoin('http://testserver/poster', response['Location']),
+                         'http://testserver/poster/')
+
+    def test_every_file_the_page_names_is_served(self):
+        """Scripts, styles and images in the page, and the fonts and background in its
+        style sheet: a file missing from the copy would otherwise only show as a blank
+        or misdrawn poster."""
+        page = self.body(self.get('/poster/'))
+        names = set(re.findall(r'(?:src|href)="([^"#:]+)"', page))
+        self.assertIn('js/stage.js', names)
+        self.assertIn('poster.css', names)
+        css = self.body(self.get('/poster/poster.css'))
+        names |= set(re.findall(r'url\("([^"#:]+)"\)', css))
+        self.assertTrue(any(name.endswith('.woff2') for name in names))
+        for name in sorted(names):
+            with self.subTest(file=name):
+                self.assertEqual(self.get('/poster/' + name).status_code, 200)
+
+    def test_poster_folder_holds_no_build_tools(self):
+        """Only what a browser needs is published; the poster's own tooling stays in
+        the repository it is developed in."""
+        root = os.path.join(settings.WHITENOISE_ROOT, 'poster')
+        for folder, _, files in os.walk(root):
+            self.assertNotIn('node_modules', folder)
+            for name in files:
+                self.assertFalse(name.endswith(('.cjs', '.md', '.json', '.lock')), name)
 
 
 TOKEN = 'test-token-not-a-secret'

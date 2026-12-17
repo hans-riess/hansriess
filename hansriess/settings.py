@@ -130,5 +130,14 @@ else:
     MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 
 
+# --- Pages served as plain files ---
+# WhiteNoise serves everything under public/ from the site root, on this domain, so
+# public/poster/index.html is /poster/. These are self-contained pages (their scripts,
+# fonts and images sit beside them), which is why they are not in static/: in production
+# static/ goes to S3, and a page's fonts would then be fetched across origins.
+WHITENOISE_ROOT = os.path.join(BASE_DIR, 'public')
+WHITENOISE_INDEX_FILE = True
+
+
 # --- Default Primary Key ---
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
