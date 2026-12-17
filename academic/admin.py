@@ -174,7 +174,7 @@ class ProfileAdmin(admin.ModelAdmin):
 
     fieldsets = [
         ('Basic Information', {
-            'fields': ['name', 'occupation', 'title','long_title','headshot', 'bio', 'short_bio', 'under_construction', 'show_publications', 'show_projects']
+            'fields': ['name', 'occupation', 'title','long_title','headshot', 'bio', 'short_bio', 'under_construction', 'show_publications', 'show_projects', 'show_poster']
         }),
         ('Contact Information', {
             'fields': ['email', 'room_number', 'building', 'street', 'city', 'state', 'zip_code', 'country', 'website','phone'],

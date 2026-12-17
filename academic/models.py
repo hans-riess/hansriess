@@ -77,6 +77,10 @@ class Profile(models.Model):
         default=True,
         help_text="Show the Projects section on the home page.",
     )
+    show_poster = models.BooleanField(
+        default=True,
+        help_text="Show the poster tile in the home page's row of icons. It opens /poster/.",
+    )
     headshot = models.ImageField(upload_to='profile/', blank=True, null=True)
     website = models.URLField(blank=True, null=True)
     twitter = models.URLField(blank=True, null=True)

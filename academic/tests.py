@@ -871,6 +871,29 @@ class LandingPageTests(LandingPageTestCase):
             f'href="{reverse("collab_redirect")}" class="tex-tile" target="_blank" rel="noopener"',
             icons)
 
+    def test_poster_tile_follows_the_tex_tile(self):
+        self.profile.email = 'someone@example.com'
+        self.profile.save()
+        content = self.client.get(reverse('index')).content.decode()
+        icons = content[content.index('class="connect-icons"'):]
+        poster = icons.index('class="poster-tile"')
+        self.assertLess(icons.index('class="tex-tile"'), poster)
+        self.assertLess(poster, icons.index('aria-label="Email"'))
+
+    def test_poster_tile_opens_the_poster_in_a_new_tab(self):
+        response = self.client.get(reverse('index'))
+        self.assertContains(
+            response,
+            'href="/poster/" class="poster-tile" target="_blank" rel="noopener" aria-label="Poster"')
+        # The address is written out in the template, so check that it is served.
+        self.assertEqual(self.client.get('/poster/').status_code, 200)
+
+    def test_poster_tile_hidden_when_switched_off(self):
+        self.profile.show_poster = False
+        self.profile.save()
+        response = self.client.get(reverse('index'))
+        self.assertNotContains(response, 'poster-tile')
+
     def test_collab_redirects_to_the_collaboration_server(self):
         self.assertEqual(reverse('collab_redirect'), '/collab/')
         response = self.client.get('/collab/')
