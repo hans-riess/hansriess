@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hans Riess: Compositional multi-agent design and control (CDC 2026)</title>
+<meta name="claude:search" content="An interactive research poster for a 16:9 screen, shown at the IEEE CDC 2026 Meet the Faculty Candidates session. It loops through three animated scenes on sheaf Laplacians, lattice diffusion and compositional co-design for multi-agent control, with four results whose plots open when the pointer is on them, and the candidate's DoD funding. Dark navy and gold, large type for reading from a distance.">
+<link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="poster.css">
+</head>
+<body>
+<div id="viewport">
+<div id="stage">
+
+  <!-- ============================================================ top band -->
+  <header class="top">
+    <h1 class="headline"><em>Compositional</em> multi-agent design and control</h1>
+    <p class="subtitle">Robot and AI-agent teams fail most often at their interfaces. I use sheaves, lattices and enriched categories to check them before deployment.</p>
+    <p class="record" data-tip="papers"><b>Research Scientist II</b> &middot; <b>5</b> CDC, <b>2</b> ACC, <b>3</b> journal papers &middot; riess@gatech.edu</p>
+    <div class="identity" data-tip="about">
+      <img class="headshot" src="assets/img/headshot.jpg" alt="Hans Riess">
+      <div class="who">
+        <div class="name">Hans Riess</div>
+        <div class="line">Georgia Tech, School of ECE</div>
+        <div class="line">Ph.D. Penn (R. Ghrist), 2022</div>
+        <div class="pill">Seeking a faculty position</div>
+      </div>
+      <div class="qr">
+        <img src="assets/img/qr.svg" alt="QR code for hansriess.com">
+        <div class="qr-label">hansriess.com</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================ middle -->
+  <main class="mid">
+
+    <!-- left: the dictionary -->
+    <section class="panel dict">
+      <h2 class="label">You know <span class="arrow">&rarr;</span> I extend</h2>
+      <div class="pair" data-tip="sheaf">
+        <div class="old"><span>Graph Laplacian</span><span class="cite"><span class="cite-tag" data-cite="C9 C10">CDC &rsquo;25</span></span></div>
+        <div class="new">Sheaf Laplacian</div>
+        <div class="why">per-link comparison spaces</div>
+      </div>
+      <div class="pair" data-tip="lattice">
+        <div class="old"><span>Mean consensus</span><span class="cite"><span class="cite-tag" data-cite="J2 C3">CDC &rsquo;22</span></span></div>
+        <div class="new">Lattice meet and join</div>
+        <div class="why">for plans, maps, preferences</div>
+      </div>
+      <div class="pair" data-tip="codesign">
+        <div class="old"><span>Block diagrams</span><span class="cite"><span class="cite-tag" data-cite="C13">CDC &rsquo;26</span></span></div>
+        <div class="new">Graded co-design</div>
+        <div class="why">cost, risk, confidence compose</div>
+      </div>
+      <div class="pair" data-tip="tame">
+        <div class="old"><span>Convexity</span><span class="cite">in prep.</span></div>
+        <div class="new">Tame bifunctions</div>
+        <div class="why">nonconvex, nonsmooth costs</div>
+      </div>
+    </section>
+
+    <!-- centre: the three scenes -->
+    <section class="panel scenes">
+      <div class="scene-part" id="scene-part"></div>
+      <div class="scene-head">
+        <div class="tabs">
+          <button class="tab" data-scene="0">1</button>
+          <button class="tab" data-scene="1">2</button>
+          <button class="tab" data-scene="2">3</button>
+        </div>
+        <h2 id="scene-title"></h2>
+      </div>
+
+      <div class="scene-body">
+        <!-- scene 1 -->
+        <div class="scene split" id="scene-sheaf">
+          <div class="grid-col">
+            <svg id="arena" viewBox="0 0 552 368" width="552" height="368"></svg>
+            <div class="legend grid-legend" id="s1-legend-graph"><i class="sw full"></i>every link compares the full state</div>
+            <div class="legend grid-legend" id="s1-legend-sheaf" hidden><i class="sw vel"></i>velocity <i class="sw off"></i>+ offset <i class="sw alt"></i>+ altitude</div>
+          </div>
+          <div class="side-col">
+            <figure class="photo strip" data-tip="hw-formation" data-tip-side="left">
+              <div class="media" id="media-formation"><img src="assets/img/hom.jpg" alt="Eighteen robots in formation on the Georgia Tech Robotarium"></div>
+              <figcaption>18 robots, Robotarium</figcaption>
+            </figure>
+            <div class="readouts">
+              <div class="flow"><span class="tex" id="s1-eq-graph" data-tex="\dot{x} = -\alpha\,L\,x"></span><span class="tex" id="s1-eq-sheaf" data-tex="\dot{x} = -\alpha\,\delta^{\top}(\delta x - b)" hidden></span></div>
+              <div class="kv"><span>Global sections</span><span><b id="s1-dim">4</b>-dim</span></div>
+              <div class="kv"><span>Spectral gap <span class="mathit">&lambda;</span><sub>2</sub></span><b id="s1-gap">1.00</b></div>
+              <div class="kv"><span>Disagreement</span><i class="meter"><b id="s1-bar"></b></i></div>
+              <div id="s1-note" class="muted"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- scene 2 -->
+        <div class="scene split" id="scene-tarski">
+          <div class="grid-col">
+            <svg id="hazard-grid" viewBox="0 0 552 368" width="552" height="368"></svg>
+            <div class="legend grid-legend"><i class="sw haz"></i>hazard <i class="sw bel"></i>believed unsafe <i class="sw tgt"></i>goal</div>
+          </div>
+          <div class="side-col">
+            <figure class="photo" data-tip="hw-taskplan" data-tip-side="left">
+              <div class="media" id="media-taskplan"><img src="assets/img/route.jpg" alt="Time-lapse of four robots on the Georgia Tech Robotarium"></div>
+              <figcaption>On four real robots</figcaption>
+            </figure>
+            <div class="readouts">
+              <div>Message <b id="s2-msg">0</b></div>
+              <div id="s2-state" class="muted">maps disagree</div>
+              <div id="s2-diff" class="muted"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- scene 3 -->
+        <div class="scene" id="scene-codesign">
+          <svg id="codesign" viewBox="0 0 864 316" width="864" height="316"></svg>
+          <div class="legend grid-legend"><i class="sw fn"></i>functionality provided <i class="sw rs"></i>resource required</div>
+          <div class="tally">
+            <div>Each layer alone <b>30</b></div>
+            <div>Composed <b id="s3-del">&ndash;</b> of 30</div>
+            <div>Residual <b id="s3-res">&ndash;</b></div>
+          </div>
+        </div>
+      </div>
+
+      <p id="scene-caption"></p>
+      <div class="progress"><i id="progress-bar"></i></div>
+    </section>
+
+    <!-- right: funding, then four results in the order of the left panel. Each row gives the claim,
+         where it stands (venue and year, or in preparation), and a small plot (js/theorems.js) that
+         opens at full size in its hover box. -->
+    <section class="panel evidence">
+      <div class="funding" data-tip="funding">
+        <h2 class="label">DoD funding</h2>
+        <div class="fund"><b>DARPA</b><span>sole PI</span></div>
+        <div class="fund"><b>AFOSR</b><span>task leader,<br>$3.5M center</span></div>
+        <div class="fund"><b>AFRL</b><span>faculty fellow</span></div>
+      </div>
+      <h2 class="label thm-label">Results</h2>
+      <div class="thm" data-tip="thm-flow">
+        <div class="claim">Sheaf flow converges</div>
+        <div class="gloss"><span>nearest section</span><span class="cite"><span class="cite-tag" data-cite="C9">CDC &rsquo;25</span></span></div>
+        <svg class="thumb" id="thumb-flow" viewBox="0 0 88 60" width="88" height="60"></svg>
+      </div>
+      <div class="thm" data-tip="thm-order">
+        <div class="claim">One plan, any order</div>
+        <div class="gloss"><span>finite time</span><span class="cite"><span class="cite-tag" data-cite="J2 C3">CDC &rsquo;22</span></span></div>
+        <svg class="thumb" id="thumb-order" viewBox="0 0 88 60" width="88" height="60"></svg>
+      </div>
+      <div class="thm" data-tip="thm-residual">
+        <div class="claim">Interface loss located</div>
+        <div class="gloss"><span>by a residual</span><span class="cite">AFRL &rsquo;26</span></div>
+        <svg class="thumb" id="thumb-residual" viewBox="0 0 88 60" width="88" height="60"></svg>
+      </div>
+      <div class="thm" data-tip="thm-tame">
+        <div class="claim">MPC steps compose</div>
+        <div class="gloss"><span>no convexity</span><span class="cite">in prep.</span></div>
+        <svg class="thumb" id="thumb-tame" viewBox="0 0 88 60" width="88" height="60"></svg>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================ bottom band -->
+  <footer class="bottom">
+    <div class="next" data-tip="vision">
+      <div class="label">Next 5 years</div>
+      <div class="goal">Certified decentralized autonomy</div>
+    </div>
+    <div class="aim" data-aim="1" data-tip="aim1">
+      <h3><span>Aim 1</span> Stability across layers</h3>
+      <p>Task coordination in closed loop with vehicle control</p>
+    </div>
+    <div class="aim" data-aim="2" data-tip="aim2">
+      <h3><span>Aim 2</span> Interpretable interfaces</h3>
+      <p>Agreements between agents that are learned from data</p>
+    </div>
+    <div class="aim" data-aim="3" data-tip="aim3">
+      <h3><span>Aim 3</span> Resilience</h3>
+      <p>Tolerates compromised agents and failed links</p>
+    </div>
+    <div class="closing" data-tip="teaching">
+      <div class="label">Teaching</div>
+      <blockquote>Students who prove a theorem on Monday and run it on robots by Friday.</blockquote>
+    </div>
+  </footer>
+
+  <div id="inset-note" hidden></div>
+
+  <!-- ============================================================ hover boxes -->
+  <!-- One box for each element that carries a data-tip attribute. js/stage.js places the box beside the
+       element that the pointer is on, or that a key names (T, G, N and M: see the list of keys). -->
+  <div id="tips">
+    <aside class="tip" id="tip-sheaf" hidden>
+      <h3>Sheaf Laplacian</h3>
+      <p>Each agent keeps its own state space. Each link has its own comparison space, and restriction maps send both endpoints&rsquo; data into it. The graph Laplacian is the case where every map is the identity, and matrix-weighted consensus the case where both ends of a link use the same map.</p>
+      <div class="tex" data-tex="L_{\mathcal{F}} = \delta^{\top}\delta \qquad \dot{x} = -\alpha\,\delta^{\top}(\delta x - b)"></div>
+      <p>The offsets <i>b</i> set a formation, as in displacement-based formation control. The global sections, the configurations that satisfy every link, are the joint behaviors that the team may adopt. A rank computation decides before deployment whether the link requirements can hold together.</p>
+      <div class="ref">Hansen and Ghrist, 2019 &middot; my results: CDC 2025, ACC 2026, Asilomar 2026</div>
+    </aside>
+    <aside class="tip" id="tip-lattice" hidden>
+      <h3>Lattice meet and join</h3>
+      <p>Hazard labels, task plans and preferences are ordered data: they can be compared but not averaged. In a lattice, the meet and the join take the place of the mean, and the <b>Tarski Laplacian</b> diffuses with them.</p>
+      <div class="tex" data-tex="x \leftarrow x \wedge Lx"></div>
+      <p>It also converges when neighbors exchange messages by gossip.</p>
+      <div class="ref">Ghrist and Riess, Homology, Homotopy and Applications, 2022 &middot; gossip: Riess and Ghrist, CDC 2022</div>
+    </aside>
+    <aside class="tip" id="tip-codesign" hidden>
+      <h3>Graded co-design</h3>
+      <p>A component relates the functionality that it provides to the resources that it requires. Entries are a cost, a risk, a confidence or a time, and they compose in series.</p>
+      <div class="tex" data-tex="(d_2 \circ d_1)(f, r) = \bigvee_{m} d_1(f, m) \otimes d_2(m, r)"></div>
+      <div class="ref">Riess, Huang, Klawonn, Zardini, Hale, CDC 2026 (this conference)</div>
+    </aside>
+    <aside class="tip" id="tip-tame" hidden>
+      <h3>Tame bifunctions</h3>
+      <p>A bifunction <span class="tex" data-tex="f(x, y)"></span> gives a cost to each pair: a state and the next state, or what one layer provides and what the next requires. It is <em>tame</em> when it is built from polynomials, saturations and analytic functions on bounded domains. It may be nonconvex and nonsmooth, yet it splits into finitely many smooth pieces.</p>
+      <div class="ref">In preparation, with Hanks, Klawonn, Fairbanks, Hale</div>
+    </aside>
+    <aside class="tip wide" id="tip-funding" hidden>
+      <h3>DoD funding</h3>
+      <p><b>DARPA</b>, sole PI: Sheaf Enriched Autonomous Multi-Agent Networks, 2025&ndash;26</p>
+      <p><b>AFOSR</b>, task leader in a $3.5M Center of Excellence, 2026&ndash;31</p>
+      <p><b>AFRL</b>, Visiting Faculty Fellow, summer 2026</p>
+      <p>Pending: a DARPA proposal as PI, and a GTRI proposal as co-PI on onboard models for agreement in swarms.</p>
+      <div class="ref">Three of the four results below came out of these awards.</div>
+    </aside>
+    <aside class="tip wide" id="tip-thm-flow" hidden>
+      <h3>Sheaf flow converges</h3>
+      <p>With a strongly convex potential on each link, the nonlinear sheaf Laplacian flow drives the team to the nearest configuration that every link accepts, whenever one exists.</p>
+      <div class="tex" data-tex="\dot{x} = -\alpha\, L^{\nabla U}_{\mathcal{F}}\, x: \qquad x(t) \to \operatorname{proj}_{\ker L^{\nabla U}_{\mathcal{F}}}\, x(0)"></div>
+      <svg class="plot" id="plot-flow" viewBox="0 0 708 236" width="708" height="236"></svg>
+      <p class="note">The scene 1 team. Its potentials are quadratic, so the flow is linear and the disagreement decays at least as fast as <span class="tex" data-tex="e^{-\alpha\lambda_2 t}"></span> (dashed), where &lambda;<sub>2</sub> is the spectral gap. Cutting a link lowers &lambda;<sub>2</sub>.</p>
+      <div class="ref">Hanks, Riess, et al., CDC 2025, Theorem 2 &middot; under bounded delays: ACC 2026</div>
+    </aside>
+    <aside class="tip wide" id="tip-thm-order" hidden>
+      <h3>One plan under any message order</h3>
+      <p>The fixed points of the Tarski Laplacian are exactly the global sections. For assume&ndash;guarantee contracts, the flow stops after finitely many sweeps at the greatest plan below the start that every link accepts, under every message order.</p>
+      <div class="tex" data-tex="\operatorname{Fix}(\mathrm{id} \wedge L) = \Gamma(X; \mathcal{F})"></div>
+      <svg class="plot" id="plot-order" viewBox="0 0 708 236" width="708" height="236"></svg>
+      <p class="note">The scene 2 grid: tiles that the vehicles mark unsafe, after each message. Every run stops (dots) at the same assignment.</p>
+      <div class="ref">Ghrist and Riess, Homology, Homotopy and Applications, 2022 &middot; gossip: CDC 2022 &middot; contracts: DARPA, sole PI</div>
+    </aside>
+    <aside class="tip wide" id="tip-thm-tame" hidden>
+      <h3>Nonlinear MPC steps compose</h3>
+      <p>If <i>f</i> and <i>g</i> are tame bifunctions, so is their composite, the minimization that chains one MPC step to the next. No convexity is assumed, so nonlinear MPC with tame data composes.</p>
+      <div class="tex" data-tex="(g \circ f)(x, z) = \min_{y}\; f(x, y) + g(y, z)"></div>
+      <svg class="plot" id="plot-tame" viewBox="0 0 708 236" width="708" height="236"></svg>
+      <p class="note">One step of the polynomial cost (<i>u</i>&sup2; &minus; 1)&sup2; + (<i>x</i> &minus; <i>u</i>)&sup2;/2, minimized over <i>u</i>.</p>
+      <div class="ref">AFOSR Center of Excellence, task leader &middot; in preparation</div>
+    </aside>
+    <aside class="tip wide" id="tip-thm-residual" hidden>
+      <h3>Loss at an interface, located</h3>
+      <p>The residual, an internal hom of presheaves, takes values in [0, 1] and equals 1 when the interface accounts for all of the coupling between two layers. When it falls short of 1, it locates the coupling that composition lost.</p>
+      <svg class="plot" id="plot-residual" viewBox="0 0 708 236" width="708" height="236"></svg>
+      <p class="note">A drone-delivery allocator and planner, each rated at 30 deliveries per wave. Composed, they delivered 12; a wider interface restored the promise.</p>
+      <div class="ref">AFRL Visiting Faculty Fellow, 2026</div>
+    </aside>
+    <aside class="tip" id="tip-about" hidden>
+      <img class="qr-big" src="assets/img/qr.svg" width="252" height="252" alt="QR code for hansriess.com">
+      <h3>Hans Riess</h3>
+      <p>Research Scientist II, Georgia Tech ECE, 2025&ndash;</p>
+      <p>Postdoctoral Associate, Duke ECE, 2022&ndash;25</p>
+      <p>Ph.D. Electrical and Systems Engineering, Penn, 2022. Advisor: Robert Ghrist.</p>
+      <p>Organizer of the 2026 ACC Workshop on Applied Category Theory</p>
+      <div class="ref">riess@gatech.edu &middot; hansriess.com</div>
+    </aside>
+    <aside class="tip wide" id="tip-papers" hidden>
+      <h3>Publications</h3>
+      <p><b>Journals</b> IEEE Transactions on Signal Processing, 2024 &middot; Homology, Homotopy and Applications, 2022 &middot; Journal of Applied and Computational Topology, 2020</p>
+      <p><b>CDC</b> 2022, 2023, 2024, 2025, 2026 &middot; <b>ACC</b> 2024, 2026</p>
+      <p><b>Also</b> Asilomar 2026 &middot; APLAS 2026 &middot; ICASSP 2023 &middot; Learning on Graphs 2023 &middot; SIAM Control and its Applications 2021</p>
+      <p><b>Under review</b> Compositionality &middot; European Control Conference &middot; ICASSP 2027</p>
+      <div class="ref">13 refereed conference papers and 3 journal articles &middot; full list: hansriess.com/cv</div>
+    </aside>
+    <aside class="tip wide" id="tip-hw-formation" hidden>
+      <h3>18 robots on the Robotarium</h3>
+      <img class="shot" src="assets/img/hom.jpg" width="708" height="303" alt="Eighteen robots in formation on the Georgia Tech Robotarium">
+      <p>Sheaf formation control with 18 robots on the Georgia Tech Robotarium.</p>
+    </aside>
+    <aside class="tip wide" id="tip-hw-taskplan" hidden>
+      <h3>Task consensus on four robots</h3>
+      <img class="shot" src="assets/img/route.jpg" width="708" height="490" alt="Time-lapse of four robots on the Georgia Tech Robotarium">
+      <p>Under DARPA, I ran my open-source package <em>agsheaf</em> on four vehicles at the Georgia Tech Robotarium. Seeded with conflicting hazard maps, they committed to a common task plan by sweep 10, before their maps agreed, and all four reached their goals.</p>
+      <p>Paired against agents that do not communicate in 480 randomized episodes, the team agreed in every episode and lowered hazard exposure in all twelve test cells.</p>
+    </aside>
+    <aside class="tip" id="tip-vision" hidden>
+      <h3>Certified decentralized autonomy</h3>
+      <p>Teams of heterogeneous agents that an engineer can check for stability, interpretability and resilience before deployment. Each aim pairs a theorem with a hardware demonstration.</p>
+    </aside>
+    <aside class="tip" id="tip-aim1" hidden>
+      <h3>Aim 1 &middot; Stability across layers</h3>
+      <p>Closed-loop <em>vertical</em> stability: the task flow in feedback with nonlinear MPC, with a bound on the messages needed to recover from a disturbance.</p>
+      <p class="miles">Years 1&ndash;2 composition law for nonlinear MPC &middot; Years 2&ndash;4 task consensus with nonlinear MPC &middot; Years 4&ndash;5 closed-loop stability guarantee</p>
+      <div class="ref">Testbed: sensor&ndash;actuator coordination</div>
+    </aside>
+    <aside class="tip" id="tip-aim2" hidden>
+      <h3>Aim 2 &middot; Interpretable interfaces</h3>
+      <p>My restriction maps were chosen by hand. I will learn them from data, within the identifiability limits that my Asilomar 2026 paper found, so that each interface still lists the shared facts, and refine them at run time.</p>
+      <p class="miles">Years 1&ndash;3 restriction maps learned from data &middot; Years 2&ndash;4 AI agent team with no orchestrator &middot; Years 3&ndash;5 interfaces refined at run time</p>
+      <div class="ref">Testbed: AI agent teams with no orchestrator</div>
+    </aside>
+    <aside class="tip" id="tip-aim3" hidden>
+      <h3>Aim 3 &middot; Resilience</h3>
+      <p>Aggregation for ordered data that tolerates compromised neighbors, and agreement on the network itself as a <em>sheaf of graphs</em>.</p>
+      <p class="miles">Years 1&ndash;2 quantized and delayed messages &middot; Years 2&ndash;3 sheaf of graphs under link failures &middot; Years 4&ndash;5 tolerance to compromised agents</p>
+      <div class="ref">Testbed: resilient mesh networking</div>
+    </aside>
+    <aside class="tip" id="tip-teaching" hidden>
+      <h3>Teaching and mentoring</h3>
+      <p>See it, model it, explain it: each idea first as robots that meet, then as an equation, then as the principle behind it. Problem sets pair analysis with programming in Python or Julia.</p>
+      <p>Five students mentored, three of them co-authors on refereed papers at CDC 2024, ACC 2026 and Asilomar 2026.</p>
+      <p>A new graduate course: Multi-Agent Coordination and Distributed Optimization, which ends with a team project on the Robotarium.</p>
+      <div class="ref">Instructor of record, College of Charleston, 2024</div>
+    </aside>
+    <aside class="tip" id="tip-cd-alloc" hidden>
+      <h3>Task allocator</h3>
+      <p>Provides deliveries. Requires routes from the planner, a fleet, and some risk. Rated alone, it promises 30 deliveries per wave.</p>
+    </aside>
+    <aside class="tip" id="tip-cd-plan" hidden>
+      <h3>Trajectory planner</h3>
+      <p>Provides routes. Requires compute cores and some risk. Rated alone, it also promises 30 deliveries per wave.</p>
+    </aside>
+    <aside class="tip" id="tip-cd-iface" hidden>
+      <h3>The interface</h3>
+      <p>The routes that the planner provides must cover the routes that the allocator requires. A residual in [0, 1] measures how much of the coupling between the layers the interface carries, and equals 1 when it carries all of it.</p>
+    </aside>
+  </div>
+
+  <!-- ============================================================ citations -->
+  <!-- The numbers are those of the CV (cv/main.tex). A venue tag on the poster names its entries
+       in data-cite, and js/stage.js shows them in the box below when the pointer is on the tag. -->
+  <div id="cites" hidden>
+    <p id="cite-J2"><b>[J2]</b> R. Ghrist, <em>H. Riess</em>, &ldquo;Cellular sheaves of lattices and the Tarski Laplacian,&rdquo; <i>Homology, Homotopy and Applications</i>, vol. 24, no. 1, 2022.</p>
+    <p id="cite-C3"><b>[C3]</b> <em>H. Riess</em>, R. Ghrist, &ldquo;Diffusion of information on networked lattices by gossip,&rdquo; <i>IEEE Conference on Decision and Control</i>, 2022.</p>
+    <p id="cite-C7"><b>[C7]</b> X. Konti, <em>H. Riess</em>, M. Giannopoulos, Y. Shen, M. Pencina, N. Economou, M. Zavlanos, &ldquo;Distributionally robust clustered federated learning: a case study in healthcare,&rdquo; <i>IEEE Conference on Decision and Control</i>, 2024.</p>
+    <p id="cite-C9"><b>[C9]</b> T. Hanks, <em>H. Riess</em>, S. Cohen, T. Gross, M. Hale, J. Fairbanks, &ldquo;Distributed multi-agent coordination over cellular sheaves,&rdquo; <i>IEEE Conference on Decision and Control</i>, 2025.</p>
+    <p id="cite-C10"><b>[C10]</b> Y. Zhao, T. Hanks, <em>H. Riess</em>, S. Cohen, M. Hale, J. Fairbanks, &ldquo;Asynchronous nonlinear sheaf diffusion for multi-agent coordination,&rdquo; <i>American Control Conference</i>, 2026.</p>
+    <p id="cite-C12"><b>[C12]</b> N. Anwer, <em>H. Riess</em>, M. Hale, &ldquo;Multi-agent system identification with nonlinear sheaf diffusion,&rdquo; <i>Asilomar Conference on Signals, Systems, and Computers</i>, 2026.</p>
+    <p id="cite-C13"><b>[C13]</b> <em>H. Riess</em>, Y. Huang, M. Klawonn, G. Zardini, M. Hale, &ldquo;Quantale-enriched co-design: toward a framework for quantitative heterogeneous system design,&rdquo; <i>IEEE Conference on Decision and Control</i>, 2026, to appear.</p>
+  </div>
+  <aside class="tip cite-box" id="tip-cite" hidden></aside>
+
+  <!-- ============================================================ presenter keys -->
+  <div id="overlay" hidden>
+
+    <article class="keys-page">
+      <div class="kicker">Presenter keys</div>
+      <h2>Keyboard</h2>
+      <div class="keys">
+        <div><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd><span>jump to a scene and hold it</span></div>
+        <div><kbd>&larr;</kbd> <kbd>&rarr;</kbd><span>previous or next scene (a clicker works)</span></div>
+        <div><kbd>Space</kbd><span>pause or resume</span></div>
+        <div><kbd>L</kbd><span>back to the automatic loop</span></div>
+        <div><kbd>X</kbd><span>scene 1: cut a link, then another, then restore</span></div>
+        <div><kbd>R</kbd><span>scene 2: restart with a new message schedule</span></div>
+        <div><kbd>W</kbd><span>scene 3: widen or narrow the interface</span></div>
+        <div><kbd>T</kbd><span>this scene&rsquo;s detail boxes, one after another</span></div>
+        <div><kbd>.</kbd> <kbd>B</kbd><span>the same, from a clicker&rsquo;s blank-screen button</span></div>
+        <div><kbd>G</kbd><span>the funding box</span></div>
+        <div><kbd>N</kbd><span>next five years, the three aims, teaching</span></div>
+        <div><kbd>M</kbd><span>about me with a large QR code, then papers</span></div>
+        <div><kbd>Esc</kbd><span>close a detail box or this list</span></div>
+        <div><kbd>[</kbd> <kbd>]</kbd><span>shrink or grow the picture if the TV crops it</span></div>
+        <div><kbd>F</kbd><span>full screen</span></div>
+        <div><kbd>mouse</kbd><span>point at an item, or at a venue for the paper</span></div>
+      </div>
+    </article>
+
+    <div class="keys-hint">Esc to return</div>
+  </div>
+
+</div>
+</div>
+
+<script src="assets/vendor/katex/katex.min.js"></script>
+<script src="assets/video/manifest.js"></script>
+<script src="js/stage.js"></script>
+<script src="js/sim-sheaf.js"></script>
+<script src="js/sim-tarski.js"></script>
+<script src="js/sim-codesign.js"></script>
+<script src="js/theorems.js"></script>
+<script>POSTER.start();</script>
+</body>
+</html>

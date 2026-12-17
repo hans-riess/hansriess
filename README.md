@@ -91,6 +91,28 @@ description and password all stay out. The export lives in
 `python manage.py export_site_data -o data.json` writes the same JSON to a file
 (`-o -` prints it).
 
+## Poster
+
+`/poster/` is the interactive poster for the IEEE CDC 2026 Meet the Faculty Candidates
+session: a 16:9 page that loops through three animated scenes, with boxes of detail
+that open when the pointer is on an item. Press `?` on the page for its keys.
+
+It is a folder of plain files, `public/poster/`, with its scripts, fonts and images
+beside `index.html`. WhiteNoise serves everything under `public/` from the site root
+(`WHITENOISE_ROOT` in `hansriess/settings.py`), so no view, template or database row
+is involved, and the page does not depend on S3.
+
+The poster is developed in another repository, in its `poster/` folder, and this is a
+copy of that folder without `tools/` and `README.md`. To publish a newer version,
+replace the copy from a checkout of that repository and commit the result:
+
+```
+rm -rf public/poster
+git -C <path to that checkout> archive origin/main poster | tar -x -C public --exclude='poster/tools' --exclude='poster/README.md'
+```
+
+`PosterPageTests` checks that the page and every file it names are served.
+
 ## Features
 Developed/planning many features to make it easier for researchers to interact with my work.
 
