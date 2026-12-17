@@ -102,6 +102,10 @@ beside `index.html`. WhiteNoise serves everything under `public/` from the site 
 (`WHITENOISE_ROOT` in `hansriess/settings.py`), so no view, template or database row
 is involved, and the page does not depend on S3.
 
+The home page links to it with a tile in the row of icons under the name, after the CV
+and TeX tiles. Untick "Show poster" on the profile in the admin to hide the tile; the
+page itself stays at `/poster/`.
+
 The poster is developed in another repository, in its `poster/` folder, and this is a
 copy of that folder without `tools/` and `README.md`. To publish a newer version,
 replace the copy from a checkout of that repository and commit the result:
